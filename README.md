@@ -61,7 +61,9 @@ Unity 프로젝트 YangVil 을 [godot-enhanced](https://github.com/joygram/godot
 - 첫 화면 = 로딩 덮개가 사라질 때까지, 회차 편차 ±1.5s (네트워크)
 - 재현: `node scripts/web/compare.mjs 3`
 - AOT 템플릿 = 게임 AOT 출력을 `mono_wasm_aot_dir=` 로 링크 (godot-enhanced `dotnet-web-aot` 검사)
-- AOT = 시작 단축 없음 → 시작 = wasm 컴파일·엔진 초기화가 지배, AOT 이점은 실행 중 C# 연산
+- AOT = 시작 단축 없음, 이점은 실행 중 C# 연산
+- 시작이 느린 원인 = 엔진이 쓰지 않는 3D 셰이더를 시작 때 컴파일 (약 1.7s). godot-enhanced `b98af82ca8` 에서 수정, 로컬 측정 첫 화면 2.97s → 1.19s (같은 게임, 내려받기 시간 거의 없음)
+- 위 표 = 수정 전 엔진 기준. 수정이 든 엔진 릴리스로 다시 배포한 뒤 갱신
 - 플레이: 표준 https://yangvil-godot-csharp.deuklab.workers.dev · AOT https://yangvil-godot-csharp-aot.deuklab.workers.dev
 
 ## 구조
