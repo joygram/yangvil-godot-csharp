@@ -1,11 +1,11 @@
-; 냥빌 — godot-enhanced 4.7 .NET (YangVil Unity 판 이식)
+; 냥빌 — godot-enhanced 4.8 .NET (YangVil Unity 판 이식)
 config_version=5
 
 [application]
 
 config/name="냥빌"
 run/main_scene="res://scenes/boot.tscn"
-config/features=PackedStringArray("4.7", "C#")
+config/features=PackedStringArray("4.8", "C#")
 
 [display]
 

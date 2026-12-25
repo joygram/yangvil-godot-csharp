@@ -1,0 +1,45 @@
+{
+  "scenes": "scenes",
+  "screens": {
+    "intro": "intro",
+    "village": "village",
+    "stage_select": "stage_select",
+    "battle": "battle",
+    "result": "result",
+    "village_hatchery": "village_hatchery",
+    "village_shop": "village_shop",
+    "village_cats": "village_cats"
+  },
+  "examples": {
+    "boot.tscn": [
+      "intro",
+      "village",
+      "stage_select",
+      "battle",
+      "result",
+      "village_hatchery",
+      "village_shop",
+      "village_cats"
+    ]
+  },
+  "locales": {
+    "ko": "한국어"
+  },
+  "preview": {
+    "size": "540x960",
+    "touchMin": 44,
+    "menus": {
+      "village_hatchery": "ui_menu_hatchery",
+      "village_shop": "ui_menu_shop",
+      "village_cats": "ui_menu_cats"
+    },
+    "images": {
+      "village": [
+        "ui_menu_hatchery",
+        "ui_menu_shop",
+        "ui_menu_cats",
+        "ui_menu_adventure"
+      ]
+    }
+  }
+}

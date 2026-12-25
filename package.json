@@ -4,6 +4,10 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "godot": "node scripts/godot.mjs --version",
+    "prebuild": "node scripts/godot.mjs --headless --version",
+    "gdx": "node scripts/gdx.mjs",
+    "ui:lesson": "npm run ui:verify -- --lesson",
+    "ui:verify": "npm run build && node scripts/gdx.mjs verify",
     "build": "dotnet build game/YangVil.csproj -nologo -v q",
     "import": "node scripts/godot.mjs --headless --path game --import",
     "start": "npm run setup && npm run godot && npm run build && npm run import && node scripts/godot.mjs --path game",

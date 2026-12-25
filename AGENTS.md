@@ -1,5 +1,12 @@
 # YangVil 에이전트 규칙 (Codex)
 
+## Godot C# 프로젝트
+
+- 이 저장소의 game/ 작업에는 [GDX 실습](docs/gdx-tutorial.md)을 적용한다. 아래 Unity 전용 지침은 원본 Unity 프로젝트에 해당한다.
+- UI 변경 전후에 `npm run ui:verify`를 실행한다. 실제 화면과 팝업의 측정값과 PNG를 비교하고, 검사 기준을 낮추지 않는다. `npm run ui:lesson`은 상점 버튼 실습용이다.
+
+## Unity 원본 프로젝트 참고
+
 - 기획 정본: docs/game-design.md, 협업자 가이드: docs/collaborator-guide.md
 - Unity 6 LTS, 2D URP, uGUI + TextMeshPro, DOTween
 - 에디터 작업은 Assets/Editor/ 아래 static 메서드로 작성 → Unity CLI로 실행

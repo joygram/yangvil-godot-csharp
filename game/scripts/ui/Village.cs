@@ -61,6 +61,7 @@ namespace YangVillage.Ui
             var button = primary
                 ? Kit.Button(parent, App.T(textId), onPress, 22)
                 : Kit.Button(parent, App.T(textId), onPress, 18, Kit.Paper, Kit.Cream);
+            button.SetMeta("gdx_id", textId);
             Kit.ButtonIcon(button, Sprites.Frames(spriteId)[0], IconSize);
             button.CustomMinimumSize = new Vector2(0, MenuHeight);
             Kit.Expand(button, primary ? 1.3f : 1f);
@@ -139,6 +140,7 @@ namespace YangVillage.Ui
         {
             _reopen = sheet;
             sheet();
+            _popup.SetMeta("gdx_id", "village_sheet");
         }
 
         void Hatchery()

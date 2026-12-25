@@ -54,7 +54,8 @@ function installed() {
 
 // 최신 = { tag, assetId }
 async function latest() {
-  if (process.env.GODOT_ENHANCED_TAG) return { tag: process.env.GODOT_ENHANCED_TAG, assetId: null };
+  const tag = process.env.GODOT_ENHANCED_TAG || "dotnet-web-4.8.0-1.2.0";
+  if (tag !== "latest") return { tag, assetId: null };
   const cache = join(HOME, ".latest-dotnet.json");
   if (existsSync(cache) && Date.now() - statSync(cache).mtimeMs < 3600_000) return JSON.parse(readFileSync(cache, "utf8"));
   try {
@@ -116,15 +117,15 @@ async function install({ tag, assetId }) {
 function templates(exe) {
   const kit = dirname(exe);
   const web = find(kit, (n) => n === "web_release.zip");
-  const m = /dotnet-web-([\d.]+)-([\d.]+)/.exec(kit);
-  if (!web || !m) return;
+  if (!web) throw new Error("Missing web_release.zip");
+  const version = readFileSync(join(dirname(web), "version.txt"), "utf8").trim();
   const base = WIN ? join(process.env.APPDATA, "Godot")
     : process.platform === "darwin" ? join(homedir(), "Library", "Application Support", "Godot")
     : join(process.env.XDG_DATA_HOME || join(homedir(), ".local", "share"), "godot");
-  const target = join(base, "export_templates", `${m[1]}.stable.mono.enhanced-${m[2]}`);
+  const target = join(base, "export_templates", version);
   mkdirSync(target, { recursive: true });
   for (const f of readdirSync(dirname(web)).filter((n) => /^web_.*\.zip$/.test(n)))
-    if (!existsSync(join(target, f))) copyFileSync(join(dirname(web), f), join(target, f));
+    if (!existsSync(join(target, f)) || !readFileSync(join(target, f)).equals(readFileSync(join(dirname(web), f)))) copyFileSync(join(dirname(web), f), join(target, f));
 }
 
 let exe;

@@ -71,10 +71,13 @@ namespace YangVillage.Ui
             return TableSet.Load(names.OrderBy(n => n, StringComparer.Ordinal), name => FileAccess.GetFileAsString($"{TableFolder}/{name}.tsv"));
         }
 
-        static string Load() => FileAccess.FileExists(SavePath) ? FileAccess.GetFileAsString(SavePath) : null;
+        static string Load() => !Reviewing && FileAccess.FileExists(SavePath) ? FileAccess.GetFileAsString(SavePath) : null;
+
+        internal static readonly bool Reviewing = System.Array.IndexOf(OS.GetCmdlineUserArgs(), "--gdx-review") >= 0;
 
         static void Save(string text)
         {
+            if (Reviewing) return;
             using var file = FileAccess.Open(SavePath, FileAccess.ModeFlags.Write);
             file.StoreString(text);
         }

@@ -32,7 +32,6 @@ namespace YangVillage.Ui
         public static BattleActor Of(Node parent, BattleUnit unit, Vector2 home, float height)
         {
             var actor = new BattleActor { Name = unit.Uid, Unit = unit, Home = home, Position = home, Head = height, ZIndex = 300 + (int)home.Y };
-            parent.AddChild(actor);
 
             // 바닥 그림자·체력 막대 (자식보다 아래).
             actor._hud = new Hud { Actor = actor };
@@ -58,6 +57,8 @@ namespace YangVillage.Ui
             Kit.Outline(name, Kit.Paper, 8);
             actor._focus = actor.AddLabel(App.T("ui_focus_mark"), 26, Kit.Bad, new Vector2(-20, -height - 84), new Vector2(40, 30));
             actor._focus.Visible = false;
+            // Entering an active tree invokes _Ready synchronously. Finish the body first.
+            parent.AddChild(actor);
             return actor;
         }
 

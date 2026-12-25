@@ -4,14 +4,16 @@
 Unity 프로젝트 YangVil 을 [godot-enhanced](https://github.com/joygram/godot-enhanced) C# (.NET 11) 로 옮긴 판.
 
 > **⚡ Built with [godot-enhanced](https://github.com/joygram/godot-enhanced)**
-> - 이 게임의 웹 빌드 = godot-enhanced 산출물 (`dotnet-web-4.7.2-0.3.0`)
+> - 로컬 빌드 기본값은 `dotnet-web-4.8.0-1.2.0`입니다. 아래 기존 웹 측정치는 당시 배포판 기준입니다.
 > - 원래 Godot 4 = C# 웹 내보내기 불가 → godot-enhanced 로 C# 그대로 웹 실행
 > - ▶ 플레이: https://yangvil-godot-csharp.deuklab.workers.dev
+
+[**GDX UI 실습 시작 · Hands-on tutorial**](docs/gdx-tutorial.md) — `npm run ui:lesson`
 
 ## 두 판
 - Unity 판: [joygram/YangVil](https://github.com/joygram/YangVil) — Unity 6000.6.8f1
 - Unity 판 플레이: https://yangvil.deuklab.workers.dev
-- **Godot C# 판 (이 저장소)**: [joygram/yangvil-godot-csharp](https://github.com/joygram/yangvil-godot-csharp) — godot-enhanced 4.7.2 (.NET 11)
+- **Godot C# 판 (이 저장소)**: [joygram/yangvil-godot-csharp](https://github.com/joygram/yangvil-godot-csharp) — Godot Enhanced 1.2.0 (Godot 4.8.0, .NET 11)
 - Godot C# 판 플레이: https://yangvil-godot-csharp.deuklab.workers.dev
 
 ## 핵심 메리트
@@ -74,11 +76,22 @@ Unity 프로젝트 YangVil 을 [godot-enhanced](https://github.com/joygram/godot
 - `game/assets/` = 그림·폰트
 - 저장: `user://yangvil_save.json`
 
+## GDX로 직접 검사하기
+
+[첫 실습 가이드](docs/gdx-tutorial.md)에서 실제 마을 화면의 상점 버튼을 찾아 터치 영역 오류를 재현하고 수정 결과를 확인할 수 있습니다. C#이 런타임에 만든 화면 5개와 팝업 3개를 측정합니다.
+
+```sh
+npm run setup
+npm run build
+npm run import
+npm run ui:lesson
+```
+
 ## 실행
-- `npm start` → .NET 11 확인 → godot-enhanced 최신 C# 키트 받기 → 빌드 → 가져오기 → 실행
+- `npm start` → .NET 11 확인 → 고정한 Godot Enhanced C# 키트 확인 → 빌드 → 가져오기 → 실행
 - 엔진 = [godot-enhanced](https://github.com/joygram/godot-enhanced/releases) 최신 `dotnet-web-*` 릴리스 자동
 - 키트 위치 `~/.godot-enhanced/` (다른 저장소와 공유), NuGet 소스 `godot-enhanced` 자동 등록
-- 버전 고정: `GODOT_ENHANCED_TAG=dotnet-web-4.7.2-0.3.0`, 직접 지정: `GODOT_BIN`
+- 버전 고정: `GODOT_ENHANCED_TAG=dotnet-web-4.8.0-1.2.0`, 직접 지정: `GODOT_BIN`
 - 웹 내보내기: 프리셋 `Web` → `Builds/WebGL/index.html`
 
 ## 에셋 바꾸기
