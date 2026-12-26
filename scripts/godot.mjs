@@ -1,7 +1,7 @@
 // godot-enhanced 최신 C# 키트로 Godot 실행. 인자는 그대로 넘김.
 // - GODOT_BIN 있으면 그것 사용
 // - 아니면 GitHub 릴리스 dotnet-web-* 중 최신 (이 OS·CPU 키트) → ~/.godot-enhanced/<태그>-<자산id> 에 설치 (저장소끼리 공유)
-// - 설치 시 NuGet 소스 "godot-enhanced" = 키트 nuget 폴더로 등록
+// - 프로젝트별 NuGet 소스 game/.godot/ge-feed 사용
 // - 최신 확인 1시간 캐시, 오프라인이면 설치된 가장 새 키트. 고정: GODOT_ENHANCED_TAG
 import { spawnSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -54,7 +54,7 @@ function installed() {
 
 // 최신 = { tag, assetId }
 async function latest() {
-  const tag = process.env.GODOT_ENHANCED_TAG || "dotnet-web-4.8.0-1.2.0";
+  const tag = process.env.GODOT_ENHANCED_TAG || "dotnet-web-4.8.0-1.7.7";
   if (tag !== "latest") return { tag, assetId: null };
   const cache = join(HOME, ".latest-dotnet.json");
   if (existsSync(cache) && Date.now() - statSync(cache).mtimeMs < 3600_000) return JSON.parse(readFileSync(cache, "utf8"));
@@ -97,17 +97,6 @@ async function install({ tag, assetId }) {
   else run("tar", ["-xf", zip, "-C", dir]);
   rmSync(zip, { force: true });
 
-  const nuget = find(dir, (n) => n.startsWith("Godot.NET.Sdk.") && n.endsWith(".nupkg"));
-  if (!nuget) throw new Error(`${dir} 에 Godot.NET.Sdk 패키지 없음`);
-  spawnSync("dotnet", ["nuget", "remove", "source", "godot-enhanced"], { shell: WIN, cwd: tmpdir() });
-  run("dotnet", ["nuget", "add", "source", dirname(nuget), "--name", "godot-enhanced"]);
-  // Only legacy kits reused the same NuGet version across GE releases.
-  const version = tag.replace(/^dotnet-web-/, "").split("-")[0];
-  if (nuget.endsWith(`Godot.NET.Sdk.${version}.nupkg`)) {
-    for (const pkg of ["godot.net.sdk", "godotsharp", "godotsharpeditor", "godot.sourcegenerators"])
-      rmSync(join(process.env.NUGET_PACKAGES || join(homedir(), ".nuget", "packages"), pkg, version), { recursive: true, force: true });
-  }
-
   const exe = find(dir, (n) => EXE.test(n));
   if (!exe) throw new Error(`${dir} 에 편집기 실행 파일 없음`);
   if (!WIN) chmodSync(exe, 0o755);
@@ -121,14 +110,28 @@ function templates(exe) {
   const kit = process.platform === "darwin" ? join(dirname(exe), "../../..") : dirname(exe);
   const web = find(kit, (n) => n === "web_mono_release.zip" || n === "web_release.zip");
   if (!web) throw new Error("Missing web_mono_release.zip or web_release.zip");
+  const packages = join(dirname(web), "nuget");
+  const feed = join(ROOT, "game", ".godot", "ge-feed");
+  mkdirSync(feed, { recursive: true });
+  for (const file of readdirSync(packages).filter((n) => n.endsWith(".nupkg"))) {
+    const source = join(packages, file);
+    const dest = join(feed, file);
+    if (!existsSync(dest) || !readFileSync(dest).equals(readFileSync(source))) copyFileSync(source, dest);
+  }
   const version = readFileSync(join(dirname(web), "version.txt"), "utf8").trim();
   const base = WIN ? join(process.env.APPDATA, "Godot")
     : process.platform === "darwin" ? join(homedir(), "Library", "Application Support", "Godot")
     : join(process.env.XDG_DATA_HOME || join(homedir(), ".local", "share"), "godot");
   const target = join(base, "export_templates", version);
   mkdirSync(target, { recursive: true });
-  for (const f of readdirSync(dirname(web)).filter((n) => /^web_.*\.zip$/.test(n)))
-    if (!existsSync(join(target, f)) || !readFileSync(join(target, f)).equals(readFileSync(join(dirname(web), f)))) copyFileSync(join(dirname(web), f), join(target, f));
+  // GE ships web_mono_*.zip. The Web exporter also probes web_*.zip before loading the C# plugin.
+  for (const file of readdirSync(dirname(web)).filter((n) => /^web_(mono_)?(nothreads_)?(debug|release)\.zip$/.test(n))) {
+    const source = join(dirname(web), file);
+    for (const name of new Set([file, file.replace(/^web_mono_/, "web_")])) {
+      const dest = join(target, name);
+      if (!existsSync(dest) || !readFileSync(dest).equals(readFileSync(source))) copyFileSync(source, dest);
+    }
+  }
 }
 
 let exe;

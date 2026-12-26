@@ -19,7 +19,7 @@ npm run import
 npm run ui:lesson
 ```
 
-게임은 [Godot Enhanced C# 1.2.0](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.2.0)의 Godot 4.8.0 .NET 에디터로 실행됩니다. [GDX 1.3.0](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.3.0)은 별도로 받습니다. [실행기](../scripts/gdx.mjs)는 공통 스크립트가 든 Windows 배포 ZIP의 SHA-256을 확인하고 `gdx/`만 추출합니다. 다른 운영체제에서도 이 ZIP 속 실행 파일을 실행하지 않습니다.
+게임은 [Godot Enhanced C# 1.7.7](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7)의 Godot 4.8.0 .NET 에디터로 실행됩니다. [GDX 1.7.7](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.7.7)은 별도로 받습니다. [실행기](../scripts/gdx.mjs)는 공통 스크립트가 든 Windows 배포 ZIP의 SHA-256을 확인하고 `gdx/`만 추출합니다. 다른 운영체제에서도 이 ZIP 속 실행 파일을 실행하지 않습니다.
 
 ## 2. 상점 버튼 찾기
 
@@ -52,7 +52,7 @@ Lesson ui_menu_shop measured 104 simulated 43 minimum 44 restored 104
 버튼 시안이 필요하면 아래 `review-XXXXXX`를 방금 출력된 폴더 이름으로 교체하세요. CLI 경로는 `game/` 기준입니다.
 
 ```sh
-npm run gdx -- ui prompt parts --from .godot/gdx-1.3.0/review-XXXXXX/components.json --match Button
+npm run gdx -- ui prompt parts --from .godot/gdx-1.7.7/review-XXXXXX/components.json --match Button
 ```
 
 이 명령은 측정된 크기와 여백을 포함한 시안 제작용 문구를 출력합니다. 그림을 생성하거나 게임에 덮어쓰지 않습니다.
@@ -71,6 +71,6 @@ npm run gdx -- ui prompt parts --from .godot/gdx-1.3.0/review-XXXXXX/components.
 <a id="english"></a>
 ## English quick start
 
-Use Node 22+, .NET 11 and a graphical desktop. Run the commands in section 1. The game uses the Enhanced 1.2.0 C# kit on Godot 4.8.0. GDX 1.3.0 measures the actual runtime controls in five screens and three village popups. Review mode skips normal save reads and writes.
+Use Node 22+, .NET 11 and a graphical desktop. Run the commands in section 1. The game uses the Enhanced 1.7.7 C# kit on Godot 4.8.0. GDX 1.7.7 measures the actual runtime controls in five screens and three village popups. Review mode skips normal save reads and writes.
 
 Open `village.json` under the printed review directory. Find `ui_menu_shop` and compare its rectangle with `village_shop.png`. The lesson shortens a copy of that target to 43 pixels, checks for a touch violation at 44, and restores the measured height. To edit the real UI, change `MenuHeight` in `Village.cs` from 104 to 112, run `npm run ui:verify` and compare both captures. Restore the value and rerun. Use section 3 to generate a parts prompt from measured component groups.

@@ -7,10 +7,10 @@ import {fileURLToPath, pathToFileURL} from "node:url";
 
 const base = fileURLToPath(new URL("../", import.meta.url));
 const game = join(base,"game");
-const cache = join(game,".godot","gdx-1.3.0");
+const cache = join(game,".godot","gdx-1.7.7");
 const cli = join(cache,"gdx","gdx.mjs");
-const release = "https://github.com/joygram/godot-enhanced/releases/download/editor-4.8.0-1.3.0/godot-4.8.0-1.3.0-enhanced.windows.editor.x86_64.zip";
-const digest = "d734f4f6d4e55ed51dd7f205a2179b036d4ad8d39c71857547201ef41b453aa9";
+const release = "https://github.com/joygram/godot-enhanced/releases/download/editor-4.8.0-1.7.7/godot-4.8.0-1.7.7-enhanced.windows.editor.x86_64.zip";
+const digest = "cf637d85d49b0c6b13e3555b6926e00c2bbce1974318838adfb5cb0345fe9c11";
 const json = file => JSON.parse(readFileSync(file,"utf8"));
 function run(command,args,cwd=game) {
   const result = spawnSync(command,args,{cwd,encoding:"utf8",windowsHide:true,timeout:360000,maxBuffer:32*1024*1024});
@@ -50,7 +50,7 @@ if (args[0] !== "verify") {
   console.log("GDX review",out);
   copyFileSync(join(base,"scripts/gdx_review.gd"),join(cache,"review.gd"));
   const cmd = [join(base,"scripts/godot.mjs"),"--path",game,"--position","-4000,-4000","--audio-driver","Dummy","--resolution",config.preview.size,
-    "--script","res://.godot/gdx-1.3.0/review.gd","--","--gdx-review","--shots",out];
+    "--script","res://.godot/gdx-1.7.7/review.gd","--","--gdx-review","--shots",out];
   run(process.execPath,cmd,base);
   const {auditLayout} = await import(pathToFileURL(join(cache,"gdx/lib/audit.mjs")));
   const {summarize, partsFrom} = await import(pathToFileURL(join(cache,"gdx/lib/components.mjs")));

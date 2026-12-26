@@ -18,7 +18,7 @@ npm run build
 npm run import
 ```
 
-게임을 바로 열려면 `npm start`를 실행하세요. [실행기](scripts/godot.mjs)는 기본적으로 GE C# 1.2.0 키트를 `~/.godot-enhanced/`에 설치합니다. [GDX 실행기](scripts/gdx.mjs)는 에디터 1.3.0 ZIP의 SHA-256을 확인한 뒤 공용 `gdx/` 도구만 꺼냅니다. 아래 C# 개선판을 쓸 때도 GDX 실습은 같은 명령으로 진행합니다.
+게임을 바로 열려면 `npm start`를 실행하세요. [실행기](scripts/godot.mjs)는 기본적으로 GE C# 1.7.7 키트를 `~/.godot-enhanced/`에 설치합니다. [GDX 실행기](scripts/gdx.mjs)는 에디터 1.7.7 ZIP의 SHA-256을 확인한 뒤 공용 `gdx/` 도구만 꺼냅니다. 아래 C# 개선판을 쓸 때도 GDX 실습은 같은 명령으로 진행합니다.
 
 ### GDX로 마을의 상점 버튼 검사하기
 
@@ -34,13 +34,9 @@ npm run ui:verify
 
 ### GE 1.7.7 C# 개선판 사용하기
 
-[GE C# 키트 릴리스](https://github.com/joygram/godot-enhanced/releases)에서 `dotnet-web-4.8.0-1.7.7`이 공개된 뒤 다음 순서로 전환할 수 있습니다. 편집기와 웹 템플릿, 프로젝트 SDK를 함께 맞추세요.
+기본 실행기는 [GE 1.7.7 키트](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7)의 편집기와 웹 템플릿을 설치합니다. [프로젝트](game/YangVil.csproj)는 같은 버전의 SDK와 .NET 11을 사용합니다. 직접 지정한 `GODOT_BIN`이나 `GODOT_ENHANCED_TAG`가 있다면 먼저 해제하세요.
 
-1. [game/YangVil.csproj](game/YangVil.csproj)의 첫 줄을 `<Project Sdk="Godot.NET.Sdk/4.8.0-ge.1.7.7">`로 바꿉니다. 대상 프레임워크는 `net11.0`으로 유지합니다.
-2. 아래 환경 변수를 설정하고 같은 터미널에서 빌드합니다. `GODOT_BIN`이 설정되어 있으면 직접 지정한 편집기가 우선하며 자동 설치를 건너뜁니다.
-
-```powershell
-$env:GODOT_ENHANCED_TAG = "dotnet-web-4.8.0-1.7.7"
+```sh
 npm run godot
 dotnet restore game/YangVil.csproj --force
 npm run build
@@ -49,7 +45,7 @@ npm run ui:verify
 npm run export:web
 ```
 
-macOS와 Linux에서는 첫 줄 대신 `export GODOT_ENHANCED_TAG=dotnet-web-4.8.0-1.7.7`을 사용하세요. 새 터미널에서도 같은 태그를 지정해야 합니다. `npm run godot` 출력에 `enhanced-1.7.7`이 있는지 확인하세요. 기존 DLL의 이름을 바꾸면 버전 검사를 통과하지 못하므로 새 SDK로 재빌드합니다.
+`npm run godot` 출력에 `enhanced-1.7.7`이 있는지 확인하세요. 기존 DLL의 이름을 바꾸면 버전 검사를 통과하지 못하므로 새 SDK로 재빌드합니다.
 
 **어떤 코드가 빨라지나요?** Node2D의 위치만 바꾸면 엔진이 회전과 크기를 다시 계산하지 않습니다. 여러 노드를 같은 방식으로 이동시키는 코드에서는 C#의 `NodeTransformBatch`로 네이티브 호출을 줄일 수 있습니다. 다음은 고양이 여럿을 같은 거리만큼 이동시키는 응용 예제입니다.
 
@@ -75,7 +71,7 @@ static void MoveGroup(ulong[] ids, Vector2[] positions, Vector2 offset)
 ## 두 판
 - Unity 판: [joygram/YangVil](https://github.com/joygram/YangVil) — Unity 6000.6.8f1
 - Unity 판 플레이: https://yangvil.deuklab.workers.dev
-- **Godot C# 판 (이 저장소)**: [joygram/yangvil-godot-csharp](https://github.com/joygram/yangvil-godot-csharp) — Godot Enhanced 1.2.0 (Godot 4.8.0, .NET 11)
+- **Godot C# 판 (이 저장소)**: [joygram/yangvil-godot-csharp](https://github.com/joygram/yangvil-godot-csharp) — Godot Enhanced 1.7.7 (Godot 4.8.0, .NET 11)
 - Godot C# 판 플레이: https://yangvil-godot-csharp.deuklab.workers.dev
 
 ## 핵심 메리트

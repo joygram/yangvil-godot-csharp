@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Probe := preload("res://.godot/gdx-1.3.0/gdx/ui/layout_probe.gd")
+const Probe := preload("res://.godot/gdx-1.7.7/gdx/ui/layout_probe.gd")
 var config: Dictionary
 var output: String
 var seen := {}
