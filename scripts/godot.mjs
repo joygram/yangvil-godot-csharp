@@ -76,7 +76,7 @@ async function latest() {
 }
 
 async function install({ tag, assetId }) {
-  const ready = assetId ? `${tag}-${assetId}` : installed().filter((n) => n.startsWith(tag)).at(-1);
+  const ready = assetId ? `${tag}-${assetId}` : installed().filter((n) => n === tag || n.startsWith(tag + "-")).at(-1);
   if (ready) {
     const exe = find(join(HOME, ready), (n) => EXE.test(n));
     if (exe && existsSync(join(HOME, ready, ".installed"))) return exe;
@@ -101,9 +101,12 @@ async function install({ tag, assetId }) {
   if (!nuget) throw new Error(`${dir} 에 Godot.NET.Sdk 패키지 없음`);
   spawnSync("dotnet", ["nuget", "remove", "source", "godot-enhanced"], { shell: WIN, cwd: tmpdir() });
   run("dotnet", ["nuget", "add", "source", dirname(nuget), "--name", "godot-enhanced"]);
+  // Only legacy kits reused the same NuGet version across GE releases.
   const version = tag.replace(/^dotnet-web-/, "").split("-")[0];
-  for (const pkg of ["godot.net.sdk", "godotsharp", "godotsharpeditor", "godot.sourcegenerators"])
-    rmSync(join(process.env.NUGET_PACKAGES || join(homedir(), ".nuget", "packages"), pkg, version), { recursive: true, force: true });
+  if (nuget.endsWith(`Godot.NET.Sdk.${version}.nupkg`)) {
+    for (const pkg of ["godot.net.sdk", "godotsharp", "godotsharpeditor", "godot.sourcegenerators"])
+      rmSync(join(process.env.NUGET_PACKAGES || join(homedir(), ".nuget", "packages"), pkg, version), { recursive: true, force: true });
+  }
 
   const exe = find(dir, (n) => EXE.test(n));
   if (!exe) throw new Error(`${dir} 에 편집기 실행 파일 없음`);
@@ -115,9 +118,9 @@ async function install({ tag, assetId }) {
 
 // 웹 내보내기 템플릿: 키트의 web_*.zip → export_templates/<godot>.stable.mono.enhanced-<버전> (없을 때만)
 function templates(exe) {
-  const kit = dirname(exe);
-  const web = find(kit, (n) => n === "web_release.zip");
-  if (!web) throw new Error("Missing web_release.zip");
+  const kit = process.platform === "darwin" ? join(dirname(exe), "../../..") : dirname(exe);
+  const web = find(kit, (n) => n === "web_mono_release.zip" || n === "web_release.zip");
+  if (!web) throw new Error("Missing web_mono_release.zip or web_release.zip");
   const version = readFileSync(join(dirname(web), "version.txt"), "utf8").trim();
   const base = WIN ? join(process.env.APPDATA, "Godot")
     : process.platform === "darwin" ? join(homedir(), "Library", "Application Support", "Godot")
